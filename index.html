@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rillzy Dex — Moonstar Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">RILLZY DEX</div>
+      <div class="sub-logo">
+        Liquid Glass · Material You · Terminal · Hand-Drawn · Y2K Chrome ·
+        Bauhaus · Pixel Art · Aurora Gradient · Vaporwave · Manga
+      </div>
+    </header>
+
+    <nav id="mainNav">
+      <button class="nav-item aktif" data-target="preset">Preset</button>
+      <button class="nav-item" data-target="stalkerml">Stalker ML</button>
+      <button class="nav-item" data-target="ssweb">Screenshot Web</button>
+      <button class="nav-item" data-target="download">Download</button>
+      <button class="nav-item" data-target="store">Store</button>
+    </nav>
+
+    <!-- ===== PRESET ===== -->
+    <section class="glass-card panel" id="panel-preset">
+      <p class="section-label">Radar Preset Rillzy Dex</p>
+      <h2 class="section-title">Lacak preset lintas platform dalam hitungan detik</h2>
+      <input
+        type="text"
+        id="presetInput"
+        placeholder="Masukkan tautan TikTok untuk menarik link preset XML & 5MB."
+      />
+      <button id="btnPreset">🔍 Cari Preset</button>
+      <div id="presetResult" class="result"></div>
+    </section>
+
+    <!-- ===== CARA KERJA ===== -->
+    <section class="glass-card">
+      <p class="section-label">Cara Kerja</p>
+      <div class="grid">
+        <div class="mini-glass"><div class="num">1</div><p>Tempel link</p></div>
+        <div class="mini-glass"><div class="num">2</div><p>API memproses</p></div>
+        <div class="mini-glass"><div class="num">3</div><p>Hasil tampil otomatis</p></div>
+        <div class="mini-glass"><div class="num">4</div><p>Salin atau unduh</p></div>
+      </div>
+    </section>
+
+    <!-- ===== STALKER ML ===== -->
+    <section class="glass-card panel" id="panel-stalkerml">
+      <p class="section-label">Stalker Mobile Legends</p>
+      <h2 class="section-title">Cek username & region dari ID ML</h2>
+      <input type="text" id="mlId" placeholder="User ID (contoh: 134972929)" />
+      <input type="text" id="mlZone" placeholder="Zone ID (contoh: 2687)" />
+      <button id="btnStalkerMl">🔎 Cek Username</button>
+      <div id="stalkerResult" class="result"></div>
+    </section>
+
+    <!-- ===== SCREENSHOT WEB ===== -->
+    <section class="glass-card panel" id="panel-ssweb">
+      <p class="section-label">Screenshot Website</p>
+      <h2 class="section-title">Ambil tangkapan layar situs apa pun</h2>
+      <input type="text" id="ssUrl" placeholder="https://contoh.com" />
+      <select id="ssDevice" class="select-input">
+        <option value="desktop">Desktop</option>
+        <option value="tablet">Tablet</option>
+        <option value="mobile">Mobile</option>
+      </select>
+      <button id="btnSsWeb">📸 Screenshot</button>
+      <div id="ssResult" class="result"></div>
+    </section>
+
+    <!-- ===== DOWNLOAD ===== -->
+    <section class="glass-card panel" id="panel-download">
+      <p class="section-label">Simpan Video & Audio</p>
+      <h2 class="section-title">Ambil video dari berbagai platform</h2>
+      <input type="text" id="downloadInput" placeholder="Tempel link Facebook, CapCut, Pinterest, Instagram, atau TikTok" />
+      <button id="btnDownload">📥 Download</button>
+      <div id="downloadResult" class="result"></div>
+    </section>
+
+    <!-- ===== STORE ===== -->
+    <section class="glass-card panel" id="panel-store">
+      <p class="section-label">Moonstar Store</p>
+      <h2 class="section-title">Paket & layanan Rillzy Dex</h2>
+      <div class="grid">
+        <div class="mini-glass">
+          <div class="num">Basic</div>
+          <p>Preset tracking + Stalker ML (10x/hari)</p>
+        </div>
+        <div class="mini-glass">
+          <div class="num">Pro</div>
+          <p>Semua fitur + Screenshot Web tanpa batas</p>
+        </div>
+        <div class="mini-glass">
+          <div class="num">Business</div>
+          <p>API akses + prioritas antrean</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Rillzy Dex |
+        <a class="email" href="mailto:moonstarstore001@gmail.com">moonstarstore001@gmail.com</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="preset.js"></script>
+  <script src="stalkerml.js"></script>
+  <script src="ssweb.js"></script>
+  <script src="download.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
