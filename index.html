@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rillzy Dex — Template Viral</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', system-ui, sans-serif; }
+    :root {
+      --latar:#09090E; --kartu:rgba(20,20,30,.65); --abu:rgba(36,36,53,.55);
+      --abu-terang:#8A8AA8; --teks:#E6E6F4; --aksen:#FF4D6D; --aksen-terang:#FF8FA3;
+      --glass-border:rgba(255,255,255,.18); --glass-shadow:0 8px 32px rgba(0,0,0,.37);
+    }
+    body {
+      background:linear-gradient(135deg,#0f0529,#1a0f44,#052044,#29053d);
+      background-size:400% 400%; animation:aurora 10s ease infinite;
+      color:var(--teks); min-height:100vh; padding:2rem 1.2rem;
+    }
+    @keyframes aurora { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    .glass {
+      background:var(--kartu); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+      border:1px solid var(--glass-border); box-shadow:var(--glass-shadow); border-radius:24px;
+    }
+    .container { max-width:1100px; margin:0 auto; }
+    .navbar { display:flex; align-items:center; justify-content:space-between; padding:.9rem 1.5rem; margin-bottom:2rem; flex-wrap:wrap; gap:1rem; }
+    .navbar .logo {
+      font-size:1.3rem; font-weight:900;
+      background:linear-gradient(90deg,#00ffff,#ff00ff,#ffff00);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-decoration:none;
+    }
+    .nav-links { display:flex; gap:1.2rem; flex-wrap:wrap; }
+    .nav-links a { color:var(--abu-terang); text-decoration:none; font-size:.9rem; transition:color .2s; }
+    .nav-links a:hover, .nav-links a.aktif { color:var(--aksen-terang); }
+    header.hero { text-align:center; margin-bottom:3rem; padding:2.5rem 2rem; }
+    .logo-besar {
+      font-size:1.8rem; font-weight:900;
+      background:linear-gradient(90deg,#00ffff,#ff00ff,#ffff00);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      margin-bottom:.5rem; text-shadow:0 0 25px rgba(255,0,255,.35);
+    }
+    .tag-baru {
+      display:inline-block; background:rgba(0,255,255,.18); color:#00ffff;
+      font-size:.8rem; padding:.3rem .8rem; border-radius:999px; margin-bottom:1.5rem;
+      border:1px solid rgba(0,255,255,.3);
+    }
+    h1 { font-size:clamp(2rem,6vw,3.2rem); line-height:1.2; margin-bottom:1rem; }
+    h1 span { color:var(--aksen-terang); }
+    .deskripsi-hero { font-size:1.05rem; color:var(--abu-terang); max-width:700px; margin:0 auto 2rem; }
+    .btn-group { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+    .btn-utama {
+      background:linear-gradient(90deg,var(--aksen),var(--aksen-terang)); color:#fff;
+      padding:.9rem 2rem; border-radius:999px; text-decoration:none; font-weight:600;
+      transition:all .2s; box-shadow:0 0 20px rgba(255,77,109,.35);
+      display:inline-block; border:none; cursor:pointer; font-size:1rem;
+    }
+    .btn-utama:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(255,77,109,.45); }
+    .btn-sekunder {
+      background:rgba(255,255,255,.08); color:var(--teks); border:1px solid rgba(255,255,255,.2);
+      padding:.9rem 2rem; border-radius:999px; text-decoration:none; font-weight:500;
+      transition:all .2s; display:inline-block; cursor:pointer; font-size:1rem;
+    }
+    .btn-sekunder:hover { border-color:var(--aksen); background:rgba(255,77,109,.12); }
+    .btn-wa {
+      background:linear-gradient(90deg,#25D366,#1ebe5b); color:#fff;
+      padding:.9rem 2rem; border-radius:999px; text-decoration:none; font-weight:600;
+      transition:all .2s; box-shadow:0 0 20px rgba(37,211,102,.35);
+      display:inline-block; border:none; cursor:pointer; font-size:1rem;
+    }
+    .btn-wa:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(37,211,102,.45); }
+    section.blok { margin:4rem 0; padding:1.8rem; }
+    .section-label { font-size:.85rem; color:#00ffff; text-transform:uppercase; letter-spacing:.15em; margin-bottom:.8rem; }
+    .section-title { font-size:1.8rem; margin-bottom:2rem; }
+    .cara-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+    .cara-card { padding:1.75rem; transition:all .2s; }
+    .cara-card:hover { border-color:var(--aksen); transform:translateY(-3px); box-shadow:0 0 22px rgba(255,77,109,.22); }
+    .cara-icon { font-size:1.8rem; margin-bottom:1rem; }
+    .cara-card h3 { font-size:1.1rem; margin-bottom:.6rem; }
+    .cara-card p { font-size:.9rem; color:var(--abu-terang); line-height:1.7; }
+    .koleksi-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:2rem; }
+    .template-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem; }
+    .template-card { overflow:hidden; transition:all .2s; text-decoration:none; color:inherit; display:block; }
+    .template-card:hover { border-color:var(--aksen); transform:translateY(-3px); box-shadow:0 0 20px rgba(255,77,109,.25); }
+    .template-preview {
+      width:100%; height:220px;
+      background:linear-gradient(45deg,rgba(255,0,255,.12),rgba(0,255,255,.12));
+      display:flex; align-items:center; justify-content:center; font-size:2rem; color:var(--abu-terang);
+    }
+    .template-info { padding:.8rem; }
+    .template-judul { font-size:.85rem; margin-bottom:.3rem; }
+    .template-meta { font-size:.75rem; color:var(--abu-terang); }
+    footer { margin-top:5rem; padding-top:2rem; border-top:1px solid rgba(255,255,255,.12); text-align:center; color:var(--abu-terang); font-size:.85rem; }
+    footer a { color:var(--aksen-terang); text-decoration:none; }
+
+    /* ===== POPUP JOIN CHANNEL ===== */
+    .popup-overlay {
+      position: fixed; inset: 0;
+      background: rgba(5, 5, 12, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 1.2rem;
+      animation: fadeIn 0.3s ease;
+    }
+    .popup-overlay.tampil { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes popIn {
+      0% { transform: scale(0.85) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .popup-box {
+      background: linear-gradient(145deg, rgba(30, 20, 55, 0.95), rgba(15, 10, 35, 0.95));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(37, 211, 102, 0.15);
+      border-radius: 24px;
+      max-width: 420px;
+      width: 100%;
+      padding: 2rem 1.8rem 1.8rem;
+      text-align: center;
+      position: relative;
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .popup-close {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--teks);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      line-height: 1;
+    }
+    .popup-close:hover {
+      background: rgba(255, 77, 109, 0.25);
+      border-color: var(--aksen);
+      transform: rotate(90deg);
+    }
+    .popup-icon {
+      font-size: 3rem;
+      margin-bottom: 0.8rem;
+      display: block;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .popup-badge {
+      display: inline-block;
+      background: rgba(37, 211, 102, 0.18);
+      color: #25D366;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(37, 211, 102, 0.4);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .popup-box h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.6rem;
+      line-height: 1.3;
+    }
+    .popup-box h3 span { color: #25D366; }
+    .popup-box p {
+      font-size: 0.9rem;
+      color: var(--abu-terang);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .popup-btn-join {
+      display: block;
+      width: 100%;
+      background: linear-gradient(90deg, #25D366, #1ebe5b);
+      color: #fff;
+      padding: 0.95rem 1.5rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.2s;
+      box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+      margin-bottom: 0.7rem;
+      border: none;
+      cursor: pointer;
+    }
+    .popup-btn-join:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(37, 211, 102, 0.55);
+    }
+    .popup-btn-nanti {
+      background: transparent;
+      border: none;
+      color: var(--abu-terang);
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 0.4rem;
+      transition: color 0.2s;
+      font-family: inherit;
+    }
+    .popup-btn-nanti:hover { color: var(--teks); }
+    .popup-footnote {
+      font-size: 0.72rem;
+      color: rgba(138, 138, 168, 0.7);
+      margin-top: 0.6rem;
+    }
+
+    @media (max-width:600px){ .template-grid { grid-template-columns:repeat(2,1fr); } .navbar { justify-content:center; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar glass">
+      <a href="index.html" class="logo">RILLZY DEX</a>
+      <div class="nav-links">
+        <a href="index.html" class="aktif">Beranda</a>
+        <a href="koleksi.html">Koleksi</a>
+        <a href="bikin.html">Bikin</a>
+        <a href="tentang.html">Tentang</a>
+      </div>
+    </nav>
+
+    <header class="hero glass">
+      <div class="logo-besar">RILLZY DEX</div>
+      <span class="tag-baru">✨ Baru</span>
+      <h1>Pake template viral<br><span>dengan fotomu sendiri</span></h1>
+      <p class="deskripsi-hero">Bikin video keren dari template CapCut, Alight Motion, TikTok, atau YouTube. Tinggal pilih template, lalu pakai langsung di aplikasi atau pesan lewat WhatsApp!</p>
+      <div class="btn-group">
+        <a href="koleksi.html" class="btn-utama">Lihat Koleksi Template</a>
+        <a href="bikin.html" class="btn-wa">Pesan via WhatsApp</a>
+      </div>
+    </header>
+
+    <section class="blok glass">
+      <p class="section-label">Cara Pakai</p>
+      <h2 class="section-title">Dua cara mudah untuk mulai</h2>
+      <div class="cara-grid">
+        <div class="cara-card glass">
+          <div class="cara-icon">🎬</div>
+          <h3>Pakai template langsung</h3>
+          <p>Pilih template di koleksi, klik "Pakai Template", lalu ganti fotomu di aplikasi CapCut / Alight Motion.</p>
+          <div style="margin-top:1rem"><a href="koleksi.html" class="btn-sekunder">Pilih template</a></div>
+        </div>
+        <div class="cara-card glass">
+          <div class="cara-icon">💬</div>
+          <h3>Pesan lewat WhatsApp</h3>
+          <p>Mau dibikinkan? Kirim nama, template pilihan, dan fotomu lewat WhatsApp. Langsung diproses!</p>
+          <div style="margin-top:1rem"><a href="https://wa.me/6288987309829?text=Halo%20Rillzy%20Dex%2C%20saya%20mau%20pesan%20video%20dari%20template." target="_blank" class="btn-wa">Chat WhatsApp</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blok glass">
+      <div class="koleksi-header">
+        <div>
+          <p class="section-label">Koleksi Template</p>
+          <h2 class="section-title">Template pilihan saya</h2>
+        </div>
+        <a href="koleksi.html" class="btn-utama">Lihat Semua →</a>
+      </div>
+      <div class="template-grid" id="grid-home"></div>
+    </section>
+
+    <footer>
+      <p>Rillzy Dex · <a href="https://wa.me/6288987309829" target="_blank">WhatsApp</a> · <a href="mailto:moonstarstore001@gmail.com">Email</a> · <a href="tentang.html">Tentang</a></p>
+    </footer>
+  </div>
+
+  <!-- ===== POPUP JOIN CHANNEL WA ===== -->
+  <div class="popup-overlay" id="popup-channel">
+    <div class="popup-box">
+      <button class="popup-close" id="popup-close" aria-label="Tutup">✕</button>
+      <span class="popup-icon">📢</span>
+      <span class="popup-badge">Saluran WhatsApp</span>
+      <h3>Join Saluran <span>Rillzy Dex</span></h3>
+      <p>Dapat info template baru, tutorial, dan promo spesial langsung di WhatsApp kamu. Gratis!</p>
+      <a href="https://whatsapp.com/channel/0029Vb7Pa6EHFxP9RTxORh2D"
+         target="_blank" rel="noopener"
+         class="popup-btn-join"
+         id="popup-join">
+        📢 Join Saluran Sekarang
+      </a>
+      <button class="popup-btn-nanti" id="popup-nanti">Nanti aja</button>
+      <p class="popup-footnote">Kamu bisa keluar dari saluran kapan saja.</p>
+    </div>
+  </div>
+
+  <script>
+    const DATA_TEMPLATE = [
+      { id:1, judul:"Plecetfik 1:1 || Luo lei", kategori:"1:1", meta:"9 · 0:14", durasi:"0:14", jumlah:9, ikon:"🎬", link:"GANTI_LINK_CAPCUT_1" },
+      { id:2, judul:"JJ 1:1 SOFT SPOKEN", kategori:"JJ", meta:"3 · 0:14", durasi:"0:14", jumlah:3, ikon:"🎬", link:"GANTI_LINK_CAPCUT_2" },
+      { id:3, judul:"1:1 cinta tak lagi disini", kategori:"1:1", meta:"2 project · 0:29", durasi:"0:29", jumlah:2, ikon:"🎬", link:"GANTI_LINK_CAPCUT_3" },
+      { id:4, judul:"Line Without a Hook", kategori:"9:16", meta:"4 · 0:20", durasi:"0:20", jumlah:4, ikon:"🎬", link:"GANTI_LINK_CAPCUT_4" },
+      { id:5, judul:"RfzxKyoken✨1:1", kategori:"Preset", meta:"2 project · 0:28", durasi:"0:28", jumlah:2, ikon:"🎬", link:"GANTI_LINK_CAPCUT_5" },
+      { id:6, judul:"Hi people", kategori:"9:16", meta:"3 · 0:14", durasi:"0:14", jumlah:3, ikon:"🎬", link:"GANTI_LINK_CAPCUT_6" },
+      { id:7, judul:"Malu Malu |: V2", kategori:"JJ", meta:"18 · 0:30", durasi:"0:30", jumlah:18, ikon:"🎬", link:"GANTI_LINK_CAPCUT_7" },
+      { id:8, judul:"9:16 Sunset Vibes", kategori:"9:16", meta:"2 project · 0:29", durasi:"0:29", jumlah:2, ikon:"🎬", link:"GANTI_LINK_CAPCUT_8" }
+    ];
+    function renderTemplateGrid(container, data, limit=null) {
+      if (!container) return;
+      const list = limit ? data.slice(0, limit) : data;
+      container.innerHTML = list.map(t => `
+        <a href="template.html?id=${t.id}" class="template-card glass">
+          <div class="template-preview">${t.ikon}</div>
+          <div class="template-info">
+            <div class="template-judul">${t.judul}</div>
+            <div class="template-meta">${t.meta}</div>
+          </div>
+        </a>`).join("");
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTemplateGrid(document.getElementById('grid-home'), DATA_TEMPLATE, 8);
+    });
+
+    // ===== POPUP JOIN CHANNEL =====
+    (function() {
+      const POPUP_KEY = 'rillzy_popup_shown';
+      const overlay = document.getElementById('popup-channel');
+      if (!overlay) return;
+      if (!sessionStorage.getItem(POPUP_KEY)) {
+        setTimeout(() => { overlay.classList.add('tampil'); }, 1500);
+      }
+      function tutupPopup() {
+        overlay.classList.remove('tampil');
+        sessionStorage.setItem(POPUP_KEY, '1');
+      }
+      document.getElementById('popup-close').addEventListener('click', tutupPopup);
+      document.getElementById('popup-nanti').addEventListener('click', tutupPopup);
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) tutupPopup();
+      });
+      document.getElementById('popup-join').addEventListener('click', function() {
+        sessionStorage.setItem(POPUP_KEY, '1');
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && overlay.classList.contains('tampil')) tutupPopup();
+      });
+    })();
+  </script>
+</body>
+</html>
